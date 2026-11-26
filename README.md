@@ -1,6 +1,6 @@
 # Wii-GBA PCM Player
 
-WiiからJoyBus通信を利用して、ゲームボーイアドバンス（GBA）でPCM音声をストリーミング再生するプロジェクトです。
+WiiからJoyBus通信を利用して、ゲームボーイアドバンス（GBA）でPCM音声をストリーミング再生するプロジェクト
 
 ## 機能
 
@@ -20,20 +20,22 @@ WiiからJoyBus通信を利用して、ゲームボーイアドバンス（GBA�
 make -C gba
 make -C wii
 ```
+※GBA側は"_mb"で終端しないとマルチブート向けのビルドにならないので注意
 
 ## PCM音声の作成
 
-FFmpegを使用して、音声ファイルを8192Hz・8bit・モノラルのRAW PCM形式に変換します。
-
+FFmpegを使用して音声ファイルを8192Hz・8bit・モノラルのRAW PCM形式に変換する
+（以下mp4からの変換例）
 ```sh
 ffmpeg -i input.mp4 -vn -af "volume=1.0" -ar 8192 -ac 1 -c:a pcm_s8 -f s8 output.pcm
 ```
+※volumeを調整しないとGBAでの音量が小さいことがある。
 
 ## 使用方法
 
 ### 1. SDカードへの配置
 
-WiiのSDカードに以下のファイルを配置します。
+WiiのSDカードに以下のファイルを配置する。
 
 ```text
 sd:/
@@ -48,10 +50,12 @@ sd:/
 
 ### 2. GBAの起動
 
-[ gba-link-cable-rom-sender v1.2 ](https://github.com/FIX94/gba-link-cable-rom-sender)を使用し、`pcm_player_mb.gba` をGBAへマルチブート送信します。
+GBAをマルチブートで起動する。
+その後、WiiのHomebrew Channel（HBC）から[gba-link-cable-rom-sender v1.2](https://github.com/FIX94/gba-link-cable-rom-sender) を使用して、
+`pcm_player_mb.gba` をGBAへマルチブート送信する。
+成功するとGBA画面にメッセージが表示される。
 
 ### 3. Wii側の起動
 
-Homebrew Channel（HBC）から `Wii-GBA-PCMPlayer` を起動します。
-
-Wii側でPCMファイルを選択すると、JoyBus経由でGBAへ音声データが転送され、再生されます。
+HBCから `Wii-GBA-PCMPlayer` を起動する。
+Wii側でPCMファイルを選択すると、JoyBus経由でGBAへ音声データが転送されてPCM音声がストリーミング再生される。
