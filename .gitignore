@@ -1,0 +1,18 @@
+# Build
+**/build/
+*.o
+*.d
+*.elf
+*.map
+
+# Executables
+*.dol
+*.gba
+
+# Editor
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
