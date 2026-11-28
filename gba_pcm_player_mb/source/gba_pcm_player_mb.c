@@ -195,7 +195,7 @@ static void show_title(void)
     consoleDemoInit();
     BACKDROP = COLOR_BLUE;
     BG_COLORS[241] = COLOR_WHITE;
-    iprintf("\x1b[10;8HCreated By \"saikoro\"");
+    iprintf("Wii-GBA-PCMPlayer");
 }
 
 static void reset_session(void)
